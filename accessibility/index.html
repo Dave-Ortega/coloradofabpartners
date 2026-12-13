@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://coloradofabpartners.com/accessibility/">
 
 <!-- Import Inter font from Google Fonts -->
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261213">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 </head>
 <body>
@@ -24,7 +24,7 @@
 <nav class="navbar" id="navigation" aria-label="Primary">
 <div class="container nav-container">
     <a class="logo" href="../" aria-label="Colorado Fabrication Partners - Home">
-        <img src="../Logo_NoText.png" alt="Colorado Fabrication Partners logo" width="256" height="256" decoding="async">
+        <img src="../media/logo-mark.png" alt="Colorado Fabrication Partners logo" width="240" height="220" decoding="async">
         <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
     </a>
     <button class="mobile-menu-button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
@@ -44,14 +44,15 @@
 
 <!-- Main Content -->
 <main id="main-content">
-<section class="accessibility-hero">
+<section class="page-hero">
     <div class="container">
+        <p class="eyebrow">Accessibility</p>
         <h1>Accessibility Statement</h1>
-        <p class="accessibility-subtitle">How we support accessibility on this website and how to contact us if you run into a barrier.</p>
+        <p>How we support accessibility on this website and how to contact us if you run into a barrier.</p>
     </div>
 </section>
 
-<section class="section section-light">
+<section class="section section-paper">
     <div class="container">
         <div class="accessibility-content">
             <h2>Our Commitment</h2>
@@ -81,6 +82,7 @@
                 <li>Focus indicators are styled to remain visible against the site theme.</li>
                 <li>The layout is responsive and touch targets are sized for smaller screens.</li>
                 <li>The site reduces animation when a user has enabled <code>prefers-reduced-motion</code>.</li>
+                <li>The homepage background video plays without sound, has a pause button, and stays paused when reduced motion is enabled.</li>
                 <li>The site includes additional styling support for higher-contrast browsing preferences where supported by the browser.</li>
             </ul>
 
@@ -112,142 +114,51 @@
             </ul>
 
             <div class="accessibility-footer">
-                <p><em>This statement was last updated in March 2026.</em></p>
+                <p><em>This statement was last updated in December 2026.</em></p>
             </div>
         </div>
     </div>
 </section>
 </main>
 
-<!-- Footer -->
 <footer class="footer">
 <div class="container">
-    <div class="footer-content">
-        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="./">Accessibility Statement</a>
-            <span class="footer-separator">|</span>
-            <a href="mailto:sales@coloradofabpartners.com">Contact Us</a>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a class="logo" href="../" aria-label="Colorado Fabrication Partners - Home">
+                <img src="../media/logo-mark.png" alt="" width="240" height="220" loading="lazy" decoding="async">
+                <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
+            </a>
+            <p>Quartz, porcelain, and natural stone countertops, fabricated and installed across Colorado.</p>
         </div>
+        <div>
+            <p class="footer-heading">Visit</p>
+            <address>7070 W 117th Ave, Ste A<br>Broomfield, CO 80020<br>By appointment only</address>
+        </div>
+        <div>
+            <p class="footer-heading">Contact</p>
+            <ul>
+                <li><a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a></li>
+                <li><a href="../#contact">Request a Quote</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-heading">Explore</p>
+            <ul>
+                <li><a href="../#process">Our Process</a></li>
+                <li><a href="../#services">Our Services</a></li>
+                <li><a href="../recent-projects/">Recent Projects</a></li>
+                <li><a href="../accessibility/">Accessibility Statement</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
+        <p>Broomfield, Colorado</p>
     </div>
 </div>
 </footer>
 
 <script src="../site.js" defer></script>
-
-<style>
-    /* Accessibility Page Hero */
-    .accessibility-hero {
-        background: linear-gradient(135deg, #eef7ff 0%, #f3fff6 100%);
-        color: #0f2741;
-        padding: 120px 0 80px;
-        text-align: center;
-        border-bottom: 1px solid #dbe5f0;
-    }
-
-    .accessibility-hero h1 {
-        font-size: 3rem;
-        font-weight: 800;
-        margin-bottom: 1rem;
-        color: #0f2741;
-    }
-
-    .accessibility-subtitle {
-        font-size: 1.25rem;
-        color: #4f6175;
-        max-width: 600px;
-        margin: 0 auto;
-        line-height: 1.6;
-    }
-
-    .accessibility-content {
-        max-width: 800px;
-        margin: 0 auto;
-        text-align: left;
-    }
-
-    .accessibility-content h2 {
-        color: #1e293b;
-        margin-top: 2rem;
-        margin-bottom: 1rem;
-        border-bottom: 2px solid #dc6f41;
-        padding-bottom: 0.5rem;
-    }
-
-    .accessibility-content h3 {
-        color: #1e293b;
-        margin-top: 1.5rem;
-        margin-bottom: 0.75rem;
-    }
-
-    .accessibility-content ul {
-        margin-bottom: 1.5rem;
-        padding-left: 1.5rem;
-    }
-
-    .accessibility-content li {
-        margin-bottom: 0.5rem;
-        line-height: 1.6;
-    }
-
-    .accessibility-content code {
-        background-color: #f1f5f9;
-        padding: 2px 6px;
-        border-radius: 3px;
-        font-family: 'Courier New', monospace;
-        font-size: 0.9em;
-    }
-
-    .accessibility-content a {
-        color: #1f9cc4;
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-    }
-
-    .accessibility-content a:hover,
-    .accessibility-content a:focus {
-        text-decoration: underline;
-    }
-
-    .accessibility-footer {
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid #e2e8f0;
-        text-align: center;
-    }
-
-    .accessibility-footer p {
-        color: #64748b;
-        font-style: italic;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-        .accessibility-hero {
-            padding: 100px 0 60px;
-        }
-
-        .accessibility-hero h1 {
-            font-size: 2.25rem;
-        }
-
-        .accessibility-subtitle {
-            font-size: 1.125rem;
-            padding: 0 1rem;
-        }
-
-        .accessibility-content {
-            padding: 0 1rem;
-        }
-
-        .accessibility-content h2 {
-            font-size: 1.5rem;
-        }
-
-        .accessibility-content h3 {
-            font-size: 1.25rem;
-        }
-    }
-</style>
 </body>
 </html>

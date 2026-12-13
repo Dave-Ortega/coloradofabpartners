@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="Colorado Fabrication Partners">
 <link rel="canonical" href="https://coloradofabpartners.com/">
-<link rel="preload" as="image" href="hero.jpg">
+<link rel="preload" as="image" href="media/hero-poster.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Colorado Fabrication Partners">
 <meta property="og:title" content="Colorado Countertop Fabrication | Colorado Fabrication Partners">
@@ -140,14 +140,13 @@
   ]
 }
 </script>
-<!-- Import Inter font from Google Fonts -->
-<link rel="stylesheet" href="style.css?v=20260325-2">
+<link rel="stylesheet" href="style.css?v=20261213">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
-<body>
+<body class="has-hero">
 <!-- Skip Navigation Links for Accessibility -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <a href="#navigation" class="skip-link">Skip to navigation</a>
@@ -157,7 +156,7 @@
 <nav class="navbar" id="navigation" aria-label="Primary">
 <div class="container nav-container">
     <a class="logo" href="./" aria-label="Colorado Fabrication Partners - Home">
-        <img src="Logo_NoText.png" alt="Colorado Fabrication Partners logo" width="256" height="256" decoding="async">
+        <img src="media/logo-mark.png" alt="Colorado Fabrication Partners logo" width="240" height="220" decoding="async">
         <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
     </a>
     <button class="mobile-menu-button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
@@ -175,12 +174,22 @@
 </div>
 </nav>
 
-<!-- Hero Section -->
 <main id="main-content">
+<!-- Hero Section -->
 <section class="hero">
+<div class="hero-media" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" disablepictureinpicture>
+        <source src="media/hero-720.mp4" type="video/mp4" media="(max-width: 768px)">
+        <source src="media/hero-1080.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+</div>
+<button type="button" class="hero-video-toggle" aria-pressed="false" aria-label="Pause background video">
+    <span class="hero-video-toggle-icon" aria-hidden="true"></span>
+</button>
 <div class="container">
-    <div class="hero-background"></div>
     <div class="hero-content">
+        <p class="eyebrow">Countertop Fabrication &middot; Broomfield, Colorado</p>
         <h1>Delivering Exceptional <span>Countertops</span> to homes and businesses across Colorado</h1>
         <p>We work with homeowners, contractors, and designers throughout the Denver metro and Rocky Mountain regions, providing expert countertop fabrication and installation. From quartz and porcelain to natural stone surfaces, every project is completed with precision, reliability, and attention to detail.</p>
         <div class="hero-cta-group">
@@ -189,25 +198,41 @@
         </div>
     </div>
 </div>
+<div class="hero-meta">
+    <div class="container">
+        <ul aria-label="Materials we work with">
+            <li>Quartz</li>
+            <li>Porcelain</li>
+            <li>Natural Stone</li>
+            <li>Residential &amp; Commercial</li>
+        </ul>
+    </div>
+</div>
 </section>
 
 <!-- Process Section -->
-<section class="process" id="process" role="region" aria-labelledby="process-heading">
+<section class="section section-stone" id="process" aria-labelledby="process-heading">
 <div class="container">
-    <h2 class="section-title" id="process-heading">From Design to Installation</h2>
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">Our Process</p>
+            <h2 class="section-title" id="process-heading">From design to installation</h2>
+        </div>
+        <p class="section-intro">One team carries your project from the first conversation to the final seam, so nothing gets lost between selection, fabrication, and install.</p>
+    </div>
     <div class="process-steps">
         <div class="step-card">
-            <div class="step-number">1</div>
+            <div class="step-number" aria-hidden="true">01</div>
             <h3>Design Consultation</h3>
             <p>Meet with our design experts to discuss your vision and requirements. We'll help you select the perfect material and design elements for your space.</p>
         </div>
         <div class="step-card">
-            <div class="step-number">2</div>
+            <div class="step-number" aria-hidden="true">02</div>
             <h3>Project Management</h3>
             <p>We oversee every aspect of your project, ensuring precise fabrication and quality control at every step of the process.</p>
         </div>
         <div class="step-card">
-            <div class="step-number">3</div>
+            <div class="step-number" aria-hidden="true">03</div>
             <h3>Professional Installation</h3>
             <p>Our experienced installation team ensures a perfect fit and finish that meets or exceeds your expectations.</p>
         </div>
@@ -216,28 +241,34 @@
 </section>
 
 <!-- About Us Section -->
-<section class="section section-light" id="about" role="region" aria-labelledby="about-heading">
+<section class="section section-paper" id="about" aria-labelledby="about-heading">
     <div class="container">
-        <h2 class="section-title" id="about-heading">About Colorado Fabrication Partners</h2>
         <div class="about-grid">
             <div class="about-content">
-                <h2>Our Story</h2>
-                <p>Colorado Fabrication Partners was founded with a commitment to excellence in Colorado countertop fabrication. We've built our reputation on delivering exceptional quality and service through our industry expertise and state-of-the-art facility.</p>
+                <p class="eyebrow">Our Story</p>
+                <h2 class="section-title" id="about-heading">About Colorado Fabrication Partners</h2>
+                <p class="lead">Colorado Fabrication Partners was founded with a commitment to excellence in Colorado countertop fabrication.</p>
+                <p>We've built our reputation on delivering exceptional quality and service through our industry expertise and state-of-the-art facility.</p>
                 <p>Our team brings extensive experience in residential and commercial countertop installation, ensuring that each quartz, porcelain, and natural stone project meets our high standards for quality and craftsmanship.</p>
                 <p>Our mission is to provide clients with premium countertop solutions backed by dependable service, clear communication, and long-term customer satisfaction.</p>
             </div>
             <div class="about-image">
-                <img src="fabrication.jpg" alt="Professional craftsman working on granite countertop fabrication in a modern workshop" width="1280" height="1263" loading="lazy" decoding="async" />
+                <img src="fabrication.jpg" alt="Bright kitchen with a light stone countertop island, wood-panel base, and wire bar stools" width="1280" height="1263" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
 </section>
 
 <!-- Services Section -->
-<section class="section section-dark" id="services" role="region" aria-labelledby="services-heading">
+<section class="section section-ink is-dark" id="services" aria-labelledby="services-heading">
     <div class="container">
-        <h2 class="section-title" id="services-heading">Our Services</h2>
-        
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">What We Do</p>
+                <h2 class="section-title" id="services-heading">Our services</h2>
+            </div>
+            <p class="section-intro">Kitchens and baths, restaurants and offices, fireplaces and outdoor kitchens: if it's stone, we cut it, finish it, and set it.</p>
+        </div>
         <div class="services-grid">
             <div class="service-card">
                 <div class="service-icon" aria-hidden="true">
@@ -248,17 +279,15 @@
                 <h3>Residential Projects</h3>
                 <p>Premium countertops for kitchens, including islands and specialty features. We offer a curated selection of high-quality materials and expert design guidance.</p>
             </div>
-            
             <div class="service-card">
                 <div class="service-icon" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                     </svg>
                 </div>
-                <h3>Commercial & Custom</h3>
+                <h3>Commercial &amp; Custom</h3>
                 <p>Specialized solutions for commercial spaces, outdoor applications, fireplaces, and custom architectural features. Our team handles complex projects with precision and attention to detail.</p>
             </div>
-            
             <div class="service-card">
                 <div class="service-icon" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
@@ -266,81 +295,101 @@
                     </svg>
                 </div>
                 <h3>Specialty Applications</h3>
-                <p>Expert solutions for unique projects including outdoor kitchens, custom furniture, architectural features, and specialty installations. We ensure exceptional quality for any application.
-
-                </p>
+                <p>Expert solutions for unique projects including outdoor kitchens, custom furniture, architectural features, and specialty installations. We ensure exceptional quality for any application.</p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Expertise Section -->
-<section class="section section-light">
+<section class="section section-stone" id="expertise" aria-labelledby="expertise-heading">
     <div class="container">
-        <h2 class="section-title">Our Expertise</h2><br>
-        
-        <div class="expertise-block">
-            <div class="expertise-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Why Us</p>
+                <h2 class="section-title" id="expertise-heading">Our expertise</h2>
+            </div>
+        </div>
+        <div class="expertise-grid">
+            <div class="expertise-block">
+                <div class="expertise-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
+                </div>
+                <div class="expertise-content">
+                    <h3>Premium Materials</h3>
+                    <p>We work directly with trusted suppliers to offer the finest selection of natural stone and engineered surfaces, ensuring quality and consistency in every project.</p>
+                </div>
             </div>
-            <div class="expertise-content">
-                <h3>Premium Materials</h3>
-                <p>We work directly with trusted suppliers to offer the finest selection of natural stone and engineered surfaces, ensuring quality and consistency in every project.</p>
-            </div>
-        </div>
-        
-        <div class="expertise-block">
-            <div class="expertise-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
+            <div class="expertise-block">
+                <div class="expertise-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
+                </div>
+                <div class="expertise-content">
+                    <h3>Quality Assurance</h3>
+                    <p>Our quality control process and attention to detail ensures that every countertop meets our exacting standards for craftsmanship and finish.</p>
+                </div>
             </div>
-            <div class="expertise-content">
-                <h3>Quality Assurance</h3>
-                <p>Our quality control process and attention to detail ensures that every countertop meets our exacting standards for craftsmanship and finish.</p>
-            </div>
-        </div>
-        
-        <div class="expertise-block">
-            <div class="expertise-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
+            <div class="expertise-block">
+                <div class="expertise-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
+                </div>
+                <div class="expertise-content">
+                    <h3>Custom Design</h3>
+                    <p>We offer a wide range of edge profiles and custom design options to create the perfect look for your space.</p>
+                </div>
             </div>
-            <div class="expertise-content">
-                <h3>Custom Design</h3>
-                <p>We offer a wide range of edge profiles and custom design options to create the perfect look for your space.</p>
-            </div>
-        </div>
-        
-        <div class="expertise-block">
-            <div class="expertise-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
+            <div class="expertise-block">
+                <div class="expertise-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
                 </svg>
-            </div>
-            <div class="expertise-content">
-                <h3>Project Management</h3>
-                <p>Our team oversees every aspect of your project, from material selection to final installation, ensuring a seamless process.</p>
+                </div>
+                <div class="expertise-content">
+                    <h3>Project Management</h3>
+                    <p>Our team oversees every aspect of your project, from material selection to final installation, ensuring a seamless process.</p>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Call to Action Section -->
-<section class="cta-section">
+<section class="cta-section" aria-labelledby="cta-heading">
     <div class="container">
-        <h2>Ready to Transform Your Space?</h2>
+        <p class="eyebrow">Start Your Project</p>
+        <h2 id="cta-heading">Ready to transform your space?</h2>
         <p>Let us help you create the perfect countertops for your home or business. Contact us today to discuss your project.</p>
+        <div class="hero-cta-group">
+            <a href="#contact" class="hero-cta primary">Request a Quote</a>
+            <a href="#location" class="hero-cta secondary">Schedule a Visit</a>
+        </div>
     </div>
 </section>
-<br>
+
 <!-- Contact Section -->
-<section id="contact" role="region" aria-labelledby="contact-heading">
+<section class="section section-paper" id="contact" aria-labelledby="contact-heading">
     <div class="container contact-container">
-        <h2 id="contact-heading" class="sr-only">Contact Us</h2>
+        <div class="contact-intro">
+            <p class="eyebrow">Get in Touch</p>
+            <h2 class="section-title" id="contact-heading">Request a quote</h2>
+            <p>Tell us about your project and we'll follow up with next steps.</p>
+            <dl class="contact-details">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a id="contact-us" href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a></dd>
+                </div>
+                <div>
+                    <dt>Office &amp; Fabrication Facility</dt>
+                    <dd>7070 W 117th Ave, Ste A<br>Broomfield, CO 80020</dd>
+                </div>
+            </dl>
+        </div>
         <div class="contact-form-shell">
             <iframe
                 src="https://docs.google.com/forms/d/e/1FAIpQLSf5I2VfJZzz0mpXrS9yKTdcJhA1Cj4Na9E9h8egwT32q_KoBQ/viewform?embedded=true"
@@ -353,26 +402,26 @@
                 aria-label="Contact form for project inquiries"
             >Loading contact form…</iframe>
         </div>
-        <div>
-            <p>Or contact us directly at</p>
-            <p><a id="contact-us" href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a></p>
-            <br>
-        </div>
     </div>
 </section>
-<section class="section section-light location-section" id="location" role="region" aria-labelledby="location-heading">
+
+<!-- Location Section -->
+<section class="section section-stone" id="location" aria-labelledby="location-heading">
     <div class="container">
-        <h2 class="section-title" id="location-heading">Schedule a Visit</h2>
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Visit Us</p>
+                <h2 class="section-title" id="location-heading">Schedule a visit</h2>
+            </div>
+            <p class="section-intro">Meet our team and see where your countertops are made.</p>
+        </div>
         <div class="location-grid">
             <div class="location-card">
                 <p class="location-eyebrow">Colorado Fabrication Partners</p>
                 <h3>7070 W 117th Ave, Ste A</h3>
-                <p>Broomfield, CO 80020</p>
+                <p class="location-city">Broomfield, CO 80020</p>
                 <p>Visits to our office and fabrication facility are available by appointment only so we can give your project the attention it deserves.</p>
-                <a
-                    class="hero-cta"
-                    href="#contact"
-                >Schedule a Visit</a>
+                <a class="hero-cta" href="#contact">Schedule a Visit</a>
             </div>
             <div class="location-map-shell">
                 <iframe
@@ -388,105 +437,44 @@
 </section>
 </main>
 
-<!-- Footer -->
 <footer class="footer">
 <div class="container">
-    <div class="footer-content">
-        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="accessibility/">Accessibility Statement</a>
-            <span class="footer-separator">|</span>
-            <a href="mailto:sales@coloradofabpartners.com">Contact Us</a>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a class="logo" href="./" aria-label="Colorado Fabrication Partners - Home">
+                <img src="media/logo-mark.png" alt="" width="240" height="220" loading="lazy" decoding="async">
+                <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
+            </a>
+            <p>Quartz, porcelain, and natural stone countertops, fabricated and installed across Colorado.</p>
         </div>
+        <div>
+            <p class="footer-heading">Visit</p>
+            <address>7070 W 117th Ave, Ste A<br>Broomfield, CO 80020<br>By appointment only</address>
+        </div>
+        <div>
+            <p class="footer-heading">Contact</p>
+            <ul>
+                <li><a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a></li>
+                <li><a href="#contact">Request a Quote</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-heading">Explore</p>
+            <ul>
+                <li><a href="#process">Our Process</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="recent-projects/">Recent Projects</a></li>
+                <li><a href="accessibility/">Accessibility Statement</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
+        <p>Broomfield, Colorado</p>
     </div>
 </div>
 </footer>
 
 <script src="site.js" defer></script>
-
-<style>
-    .fab-link {
-        text-align: center;
-        line-height: 1.2;
-        padding: 8px 12px;
-        white-space: normal;
-        max-width: 180px;
-    }
-
-    .location-section {
-        padding-top: 1rem;
-    }
-
-    .location-grid {
-        display: grid;
-        grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
-        gap: 2rem;
-        align-items: stretch;
-    }
-
-    .location-card,
-    .location-map-shell {
-        background: #ffffff;
-        border: 1px solid var(--border-soft);
-        border-radius: 16px;
-        box-shadow: 0 14px 30px rgba(14, 39, 66, 0.08);
-    }
-
-    .location-card {
-        padding: 2rem;
-    }
-
-    .location-card h3 {
-        font-size: 1.65rem;
-        color: var(--text-primary);
-        margin-bottom: 0.5rem;
-    }
-
-    .location-card p {
-        color: var(--text-secondary);
-        font-size: 1.05rem;
-        margin-bottom: 1rem;
-    }
-
-    .location-card .hero-cta {
-        margin-top: 0.5rem;
-    }
-
-    .location-eyebrow {
-        color: var(--accent);
-        font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .location-map-shell {
-        overflow: hidden;
-        min-height: 420px;
-    }
-
-    .location-map-shell iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        min-height: 420px;
-        border: 0;
-    }
-
-    @media (max-width: 768px) {
-        .location-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .location-card {
-            padding: 1.5rem;
-        }
-
-        .location-map-shell,
-        .location-map-shell iframe {
-            min-height: 320px;
-        }
-    }
-</style>
 </body>
-</html> 
+</html>

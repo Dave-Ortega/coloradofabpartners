@@ -137,10 +137,10 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261213">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playball&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 </head>
 <body>
@@ -150,7 +150,7 @@
 <nav class="navbar" id="navigation" aria-label="Primary">
 <div class="container nav-container">
     <a class="logo" href="../" aria-label="Colorado Fabrication Partners - Home">
-        <img src="../Logo_NoText.png" alt="Colorado Fabrication Partners logo" width="256" height="256" decoding="async">
+        <img src="../media/logo-mark.png" alt="Colorado Fabrication Partners logo" width="240" height="220" decoding="async">
         <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
     </a>
     <button class="mobile-menu-button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
@@ -162,75 +162,81 @@
         <a href="../#process">Our Process</a>
         <a href="../#about">About Us</a>
         <a href="../#services">Our Services</a>
-        <a href="./">Recent Projects</a>
+        <a href="./" aria-current="page">Recent Projects</a>
         <a href="../#contact" class="contact-button">Request a Quote</a>
     </div>
 </div>
 </nav>
 
 <main id="main-content">
-<section class="projects-gallery-page">
+<section class="page-hero">
     <div class="container">
-        <h1 class="projects-gallery-title">Project Gallery</h1>
+        <p class="eyebrow">Recent Work</p>
+        <h1>Project Gallery</h1>
+        <p>Kitchens, bars, and offices we've fabricated and installed for homeowners and businesses across Colorado and beyond. Select a project to see more photos.</p>
+    </div>
+</section>
+<section class="section section-stone projects-gallery-page" aria-label="Projects">
+    <div class="container">
         <div class="projects-photo-grid">
             <button class="project-photo-item" type="button" data-project="Private Residence - North Platte, NE" data-images="../projects/private-residence-00/private-residence-00-countertop-project-1.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - North Platte, NE project gallery">
-                <img src="../projects/private-residence-00/private-residence-00-countertop-project-1.jpeg" alt="Private Residence - North Platte, NE countertop project gallery cover image" width="1600" height="1000" decoding="async" fetchpriority="high">
-                <span>Private Residence - North Platte, NE</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-00/private-residence-00-countertop-project-1.jpeg" alt="Private Residence - North Platte, NE countertop project gallery cover image" width="1600" height="1000" decoding="async" fetchpriority="high"></span>
+                <span class="project-photo-caption">Private Residence - North Platte, NE</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Summit Steak Bar - Littleton, CO" data-images="../projects/commercial-space-0/summit-steak-bar-countertop-project-1.jpeg|../projects/commercial-space-0/summit-steak-bar-countertop-project-2.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Summit Steak Bar - Littleton, CO project gallery">
-                <img src="../projects/commercial-space-0/summit-steak-bar-countertop-project-1.jpeg" alt="Summit Steak Bar - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Summit Steak Bar - Littleton, CO</span>
+                <span class="project-photo-frame"><img src="../projects/commercial-space-0/summit-steak-bar-countertop-project-1.jpeg" alt="Summit Steak Bar - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Summit Steak Bar - Littleton, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Littleton, CO" data-images="../projects/private-residence-0/private-residence-0-countertop-project-1.jpeg|../projects/private-residence-0/private-residence-0-countertop-project-2.jpeg|../projects/private-residence-0/private-residence-0-countertop-project-3.jpeg|../projects/private-residence-0/private-residence-0-countertop-project-4.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Littleton, CO project gallery">
-                <img src="../projects/private-residence-0/private-residence-0-countertop-project-1.jpeg" alt="Private Residence - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Littleton, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-0/private-residence-0-countertop-project-1.jpeg" alt="Private Residence - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Littleton, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Real Estate Office - Broomfield, CO" data-images="../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-1.jpeg|../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-2.jpeg|../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-3.jpeg|../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-4.jpeg|../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-5.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Real Estate Office - Broomfield, CO project gallery">
-                <img src="../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-1.jpeg" alt="Real Estate Office - Broomfield, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Real Estate Office - Broomfield, CO</span>
+                <span class="project-photo-frame"><img src="../projects/commercial-space-1/broomfield-real-estate-office-countertop-project-1.jpeg" alt="Real Estate Office - Broomfield, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Real Estate Office - Broomfield, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Greenwood Village, CO" data-images="../projects/private-residence-1/private-residence-1-countertop-project-1.jpeg|../projects/private-residence-1/private-residence-1-countertop-project-2.jpeg|../projects/private-residence-1/private-residence-1-countertop-project-3.jpeg|../projects/private-residence-1/private-residence-1-countertop-project-4.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Greenwood Village, CO project gallery">
-                <img src="../projects/private-residence-1/private-residence-1-countertop-project-1.jpeg" alt="Private Residence - Greenwood Village, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Greenwood Village, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-1/private-residence-1-countertop-project-1.jpeg" alt="Private Residence - Greenwood Village, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Greenwood Village, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Highlands Ranch, CO" data-images="../projects/private-residence-2/private-residence-2-countertop-project-1.jpeg|../projects/private-residence-2/private-residence-2-countertop-project-2.jpeg|../projects/private-residence-2/private-residence-2-countertop-project-3.jpeg|../projects/private-residence-2/private-residence-2-countertop-project-4.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Highlands Ranch, CO project gallery">
-                <img src="../projects/private-residence-2/private-residence-2-countertop-project-1.jpeg" alt="Private Residence - Highlands Ranch, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Highlands Ranch, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-2/private-residence-2-countertop-project-1.jpeg" alt="Private Residence - Highlands Ranch, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Highlands Ranch, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - North Platte, NE" data-images="../projects/private-residence-3/private-residence-3-countertop-project-1.jpeg|../projects/private-residence-3/private-residence-3-countertop-project-2.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - North Platte, NE project gallery">
-                <img src="../projects/private-residence-3/private-residence-3-countertop-project-1.jpeg" alt="Private Residence - North Platte, NE countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - North Platte, NE</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-3/private-residence-3-countertop-project-1.jpeg" alt="Private Residence - North Platte, NE countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - North Platte, NE</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Littleton, CO" data-images="../projects/private-residence-6/private-residence-6-countertop-project-1.jpeg|../projects/private-residence-6/private-residence-6-countertop-project-2.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Littleton, CO project gallery">
-                <img src="../projects/private-residence-6/private-residence-6-countertop-project-1.jpeg" alt="Private Residence - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Littleton, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-6/private-residence-6-countertop-project-1.jpeg" alt="Private Residence - Littleton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Littleton, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Brighton, CO" data-images="../projects/private-residence-7/private-residence-7-countertop-project-1.jpeg|../projects/private-residence-7/private-residence-7-countertop-project-2.jpeg|../projects/private-residence-7/private-residence-7-countertop-project-3.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Brighton, CO project gallery">
-                <img src="../projects/private-residence-7/private-residence-7-countertop-project-1.jpeg" alt="Private Residence - Brighton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Brighton, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-7/private-residence-7-countertop-project-1.jpeg" alt="Private Residence - Brighton, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Brighton, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Denver, CO" data-images="../projects/private-residence-8/private-residence-8-countertop-project-1.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Denver, CO project gallery">
-                <img src="../projects/private-residence-8/private-residence-8-countertop-project-1.jpeg" alt="Private Residence - Denver, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Denver, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-8/private-residence-8-countertop-project-1.jpeg" alt="Private Residence - Denver, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Denver, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Aurora, CO" data-images="../projects/private-residence-9/private-residence-9-countertop-project-1.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Aurora, CO project gallery">
-                <img src="../projects/private-residence-9/private-residence-9-countertop-project-1.jpeg" alt="Private Residence - Aurora, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Aurora, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-9/private-residence-9-countertop-project-1.jpeg" alt="Private Residence - Aurora, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Aurora, CO</span>
             </button>
 
             <button class="project-photo-item" type="button" data-project="Private Residence - Erie, CO" data-images="../projects/private-residence-10/private-residence-10-countertop-project-1.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-2.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-3.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-4.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-5.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-6.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-7.jpeg|../projects/private-residence-10/private-residence-10-countertop-project-8.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - Erie, CO project gallery">
-                <img src="../projects/private-residence-10/private-residence-10-countertop-project-1.jpeg" alt="Private Residence - Erie, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async">
-                <span>Private Residence - Erie, CO</span>
+                <span class="project-photo-frame"><img src="../projects/private-residence-10/private-residence-10-countertop-project-1.jpeg" alt="Private Residence - Erie, CO countertop project gallery cover image" width="1600" height="1000" loading="lazy" decoding="async"></span>
+                <span class="project-photo-caption">Private Residence - Erie, CO</span>
             </button>
 
         </div>
@@ -256,13 +262,38 @@
 
 <footer class="footer">
 <div class="container">
-    <div class="footer-content">
-        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="../accessibility/">Accessibility Statement</a>
-            <span class="footer-separator">|</span>
-            <a href="mailto:sales@coloradofabpartners.com">Contact Us</a>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a class="logo" href="../" aria-label="Colorado Fabrication Partners - Home">
+                <img src="../media/logo-mark.png" alt="" width="240" height="220" loading="lazy" decoding="async">
+                <span class="logo-text">Colorado <span>Fabrication</span> Partners</span>
+            </a>
+            <p>Quartz, porcelain, and natural stone countertops, fabricated and installed across Colorado.</p>
         </div>
+        <div>
+            <p class="footer-heading">Visit</p>
+            <address>7070 W 117th Ave, Ste A<br>Broomfield, CO 80020<br>By appointment only</address>
+        </div>
+        <div>
+            <p class="footer-heading">Contact</p>
+            <ul>
+                <li><a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a></li>
+                <li><a href="../#contact">Request a Quote</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-heading">Explore</p>
+            <ul>
+                <li><a href="../#process">Our Process</a></li>
+                <li><a href="../#services">Our Services</a></li>
+                <li><a href="../recent-projects/">Recent Projects</a></li>
+                <li><a href="../accessibility/">Accessibility Statement</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Colorado Fabrication Partners. All rights reserved.</p>
+        <p>Broomfield, Colorado</p>
     </div>
 </div>
 </footer>
