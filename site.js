@@ -405,8 +405,12 @@
         }
     }
 
+    // Hero video with a pause/play control (WCAG 2.2.2 Pause, Stop, Hide).
+    // A visitor's pause is remembered for the rest of their visit, and
+    // "reduce motion" starts the video paused on the poster frame.
     function initHeroVideo() {
         const video = document.querySelector('.hero-video');
+        const toggle = document.querySelector('.hero-video-toggle');
 
         if (!video) {
             return;
@@ -414,22 +418,78 @@
 
         initHeroVideoFocus(video);
 
-        // Respect the visitor's "reduce motion" setting: show the still poster.
+        const storageKey = 'cfp-hero-video-paused';
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        if (reduceMotion.matches) {
+        let userPaused = reduceMotion.matches;
+
+        try {
+            if (window.sessionStorage.getItem(storageKey) === '1') {
+                userPaused = true;
+            }
+        } catch (error) {
+            // Storage can be blocked; the control still works for this page.
+        }
+
+        function setState(paused) {
+            if (!toggle) {
+                return;
+            }
+            toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+            toggle.classList.toggle('is-paused', paused);
+        }
+
+        function play() {
+            const attempt = video.play();
+            setState(false);
+            if (attempt && typeof attempt.catch === 'function') {
+                attempt.catch(() => setState(true));
+            }
+        }
+
+        function pause() {
             video.pause();
-            return;
+            setState(true);
+        }
+
+        function remember(paused) {
+            try {
+                if (paused) {
+                    window.sessionStorage.setItem(storageKey, '1');
+                } else {
+                    window.sessionStorage.removeItem(storageKey);
+                }
+            } catch (error) {
+                // Ignore blocked storage.
+            }
+        }
+
+        if (userPaused) {
+            video.removeAttribute('autoplay');
+            pause();
+        }
+
+        if (toggle) {
+            toggle.hidden = false;
+            toggle.addEventListener('click', () => {
+                userPaused = !video.paused;
+                remember(userPaused);
+                if (userPaused) {
+                    pause();
+                } else {
+                    play();
+                }
+            });
         }
 
         // Save battery/CPU when the hero is scrolled out of view.
         if ('IntersectionObserver' in window) {
             new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
+                    if (userPaused) {
+                        return;
+                    }
                     if (entry.isIntersecting) {
-                        const attempt = video.play();
-                        if (attempt && typeof attempt.catch === 'function') {
-                            attempt.catch(() => {});
-                        }
+                        play();
                     } else {
                         video.pause();
                     }
@@ -513,6 +573,47 @@
 
         form.setAttribute('novalidate', '');
 
+        // Written, per-field error messages (WCAG 3.3.1 / 3.3.3), not color alone.
+        const fields = Array.from(form.querySelectorAll('input[required], textarea[required]'));
+
+        function fieldLabel(field) {
+            const label = form.querySelector(`label[for="${field.id}"]`);
+            return label ? label.childNodes[0].textContent.trim() : 'This field';
+        }
+
+        function validateField(field) {
+            const error = document.getElementById(field.getAttribute('aria-describedby'));
+            let message = '';
+
+            if (field.validity.valueMissing) {
+                message = field.tagName === 'TEXTAREA'
+                    ? 'Please add a few details about your project.'
+                    : `${fieldLabel(field)} is required.`;
+            } else if (field.validity.typeMismatch && field.type === 'email') {
+                message = 'Enter an email address like name@example.com.';
+            }
+
+            field.setAttribute('aria-invalid', message ? 'true' : 'false');
+            if (error) {
+                error.textContent = message;
+                error.hidden = !message;
+            }
+            return !message;
+        }
+
+        fields.forEach((field) => {
+            field.addEventListener('blur', () => {
+                if (form.classList.contains('was-validated')) {
+                    validateField(field);
+                }
+            });
+            field.addEventListener('input', () => {
+                if (field.getAttribute('aria-invalid') === 'true') {
+                    validateField(field);
+                }
+            });
+        });
+
         // Let the project box grow with its text so it never scrolls inside
         // itself. Modern Chrome does this in CSS (field-sizing); others need help.
         const textarea = form.querySelector('textarea');
@@ -531,13 +632,13 @@
             event.preventDefault();
             form.classList.add('was-validated');
 
-            if (!form.checkValidity()) {
-                const firstInvalid = form.querySelector(':invalid');
-                status.textContent = 'Please fill in the highlighted fields.';
+            const invalid = fields.filter((field) => !validateField(field));
+            if (invalid.length) {
+                status.textContent = invalid.length === 1
+                    ? 'Please fix 1 field before sending.'
+                    : `Please fix ${invalid.length} fields before sending.`;
                 status.classList.add('is-error');
-                if (firstInvalid) {
-                    firstInvalid.focus();
-                }
+                invalid[0].focus();
                 return;
             }
 

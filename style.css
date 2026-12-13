@@ -486,6 +486,15 @@ p {
         linear-gradient(90deg, rgba(8, 8, 8, 0.82) 0%, rgba(8, 8, 8, 0.6) 45%, rgba(8, 8, 8, 0.28) 100%);
 }
 
+/* Portrait screens: text spans the full width, so darken evenly
+   instead of left-to-right, keeping bright onyx frames readable. */
+@media (max-aspect-ratio: 1/1) {
+    .hero-overlay {
+        background:
+            linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0.62) 28%, rgba(8, 8, 8, 0.7) 60%, rgba(11, 11, 11, 0.92) 100%);
+    }
+}
+
 .hero .container {
     position: relative;
 }
@@ -513,8 +522,13 @@ p {
     max-width: 600px;
     font-size: 1.075rem;
     line-height: 1.75;
-    color: rgba(244, 244, 242, 0.86);
+    color: rgba(244, 244, 242, 0.92);
     margin-bottom: 2.5rem;
+}
+
+/* Text over video needs extra headroom for contrast on bright frames */
+.hero .eyebrow {
+    color: rgba(244, 244, 242, 0.85);
 }
 
 .hero h1,
@@ -548,6 +562,63 @@ p {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--on-dark-muted);
+}
+
+/* Pause/play for the hero video (WCAG 2.2.2 Pause, Stop, Hide).
+   Kept quiet but compliant: 36px target (2.5.8), white icon on a dark disc
+   for well over 3:1 contrast on any frame (1.4.11), visible focus ring (2.4.7). */
+.hero-video-toggle {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 20px;
+    z-index: 3;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(244, 244, 242, 0.35);
+    border-radius: 50%;
+    background: rgba(11, 11, 11, 0.6);
+    color: #ffffff;
+    opacity: 0.75;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.hero-video-toggle:hover,
+.hero-video-toggle:focus-visible {
+    opacity: 1;
+    background: rgba(11, 11, 11, 0.85);
+    border-color: rgba(244, 244, 242, 0.7);
+}
+
+.hero-video-toggle:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.hero-video-toggle svg {
+    fill: currentColor;
+}
+
+.hero-video-toggle .icon-play,
+.hero-video-toggle.is-paused .icon-pause {
+    display: none;
+}
+
+.hero-video-toggle.is-paused .icon-play {
+    display: block;
+    margin-left: 2px;
+}
+
+@media (forced-colors: active) {
+    .hero-video-toggle {
+        border-color: ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+        opacity: 1;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -891,12 +962,14 @@ p {
 .form-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: 22px;
 }
 
 .form-field {
     display: grid;
     gap: 8px;
+    align-content: start;
 }
 
 .form-field label {
@@ -953,9 +1026,21 @@ p {
     box-shadow: 0 0 0 3px rgba(91, 157, 255, 0.35);
 }
 
-.quote-form.was-validated input:invalid,
-.quote-form.was-validated textarea:invalid {
+.field-error {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #b3261e;
+}
+
+.field-error::before {
+    content: '! ';
+    font-weight: 700;
+}
+
+.quote-form .form-field input[aria-invalid="true"],
+.quote-form .form-field textarea[aria-invalid="true"] {
     border-color: #b3261e;
+    border-width: 2px;
 }
 
 .form-trap {
@@ -1676,7 +1761,7 @@ p {
     }
 
     .hero-content {
-        padding-bottom: 48px;
+        padding-bottom: 72px; /* clears the video pause button */
     }
 
     .hero .eyebrow {

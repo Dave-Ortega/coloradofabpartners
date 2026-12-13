@@ -184,6 +184,10 @@
     </video>
     <div class="hero-overlay"></div>
 </div>
+<button type="button" class="hero-video-toggle" aria-label="Pause background video" hidden>
+    <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+    <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4.5 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg>
+</button>
 <div class="container">
     <div class="hero-content">
         <p class="eyebrow"><span><span class="hide-sm">Countertop Fabrication &middot; </span>Broomfield, Colorado</span></p>
@@ -392,11 +396,13 @@
                 <div class="form-row">
                     <div class="form-field">
                         <label for="qf-name">Name <span class="form-required" aria-hidden="true">*</span></label>
-                        <input id="qf-name" name="entry.992021870" type="text" autocomplete="name" required>
+                        <input id="qf-name" name="entry.992021870" type="text" autocomplete="name" aria-describedby="qf-name-error" required>
+                        <p class="field-error" id="qf-name-error" hidden></p>
                     </div>
                     <div class="form-field">
                         <label for="qf-email">Email <span class="form-required" aria-hidden="true">*</span></label>
-                        <input id="qf-email" name="emailAddress" type="email" autocomplete="email" inputmode="email" required>
+                        <input id="qf-email" name="emailAddress" type="email" autocomplete="email" inputmode="email" aria-describedby="qf-email-error" required>
+                        <p class="field-error" id="qf-email-error" hidden></p>
                     </div>
                 </div>
                 <div class="form-field">
@@ -405,7 +411,8 @@
                 </div>
                 <div class="form-field">
                     <label for="qf-project">Tell us about your project <span class="form-required" aria-hidden="true">*</span></label>
-                    <textarea id="qf-project" name="entry.1478099137" rows="6" required placeholder="Room, material you're considering, rough size, timeline…"></textarea>
+                    <textarea id="qf-project" name="entry.1478099137" rows="6" aria-describedby="qf-project-error" required placeholder="Room, material you're considering, rough size, timeline…"></textarea>
+                    <p class="field-error" id="qf-project-error" hidden></p>
                 </div>
                 <div class="form-field form-trap" aria-hidden="true">
                     <label for="qf-website">Leave this field empty</label>
