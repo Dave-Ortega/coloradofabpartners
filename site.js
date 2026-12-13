@@ -355,6 +355,56 @@
         });
     }
 
+    // On narrow portrait screens only the middle of the wide video is visible.
+    // data-mobile-focus lists time ranges (seconds) where the crop should
+    // shift sideways instead, e.g. to keep the stone in frame rather than
+    // a cabinet. Switches on the exact frame using requestVideoFrameCallback.
+    function initHeroVideoFocus(video) {
+        let scenes;
+
+        try {
+            scenes = JSON.parse(video.getAttribute('data-mobile-focus') || '[]');
+        } catch (error) {
+            return;
+        }
+
+        if (!scenes.length) {
+            return;
+        }
+
+        const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
+        let current = '';
+
+        function apply(time) {
+            let position = '';
+
+            if (portrait.matches) {
+                const scene = scenes.find((item) => time >= item.from && time < item.to);
+                position = scene ? `${scene.x} 50%` : '';
+            }
+
+            if (position !== current) {
+                current = position;
+                video.style.objectPosition = position;
+            }
+        }
+
+        if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+            const onFrame = (now, metadata) => {
+                apply(metadata.mediaTime);
+                video.requestVideoFrameCallback(onFrame);
+            };
+            video.requestVideoFrameCallback(onFrame);
+        } else {
+            video.addEventListener('timeupdate', () => apply(video.currentTime));
+        }
+
+        const onChange = () => apply(video.currentTime);
+        if (typeof portrait.addEventListener === 'function') {
+            portrait.addEventListener('change', onChange);
+        }
+    }
+
     function initHeroVideo() {
         const video = document.querySelector('.hero-video');
         const toggle = document.querySelector('.hero-video-toggle');
@@ -362,6 +412,8 @@
         if (!video) {
             return;
         }
+
+        initHeroVideoFocus(video);
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let userPaused = false;
