@@ -24,7 +24,7 @@
     --accent-hover: #ffffff;
     --accent-deep: #111111;     /* emphasis on light */
     --focus: #5b9dff;
-    --highlight: #d9a764;       /* backlit-onyx amber, used sparingly (hero keyword) */
+    --highlight: #e6ad60;       /* backlit-onyx amber, used sparingly (hero keyword) */
 
     /* Lines */
     --line: rgba(17, 17, 17, 0.1);
@@ -344,29 +344,15 @@ p {
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
     text-decoration: none;
-    color: var(--on-dark);
     flex-shrink: 0;
 }
 
+/* Wordmark SVG is 1040 x 236 (about 4.4 : 1) */
 .logo img {
-    width: 48px;
-    height: 44px;
-    object-fit: contain;
-}
-
-.logo-text {
-    font-family: var(--sans);
-    font-size: 1.05rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.logo-text span {
-    color: inherit;
+    display: block;
+    height: 48px;
+    width: auto;
 }
 
 .nav-links {
@@ -1560,7 +1546,11 @@ p {
 }
 
 .footer-brand .logo {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-brand .logo img {
+    height: 56px;
 }
 
 .footer-brand p {
@@ -1790,12 +1780,7 @@ p {
     }
 
     .logo img {
-        width: 42px;
-        height: 38px;
-    }
-
-    .logo-text {
-        font-size: 1rem;
+        height: 40px;
     }
 
     .hero-overlay {
@@ -1857,8 +1842,8 @@ p {
 }
 
 @media (max-width: 380px) {
-    .logo-text {
-        font-size: 0.9rem;
+    .logo img {
+        height: 36px;
     }
 }
 
