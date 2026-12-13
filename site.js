@@ -407,7 +407,6 @@
 
     function initHeroVideo() {
         const video = document.querySelector('.hero-video');
-        const toggle = document.querySelector('.hero-video-toggle');
 
         if (!video) {
             return;
@@ -415,56 +414,22 @@
 
         initHeroVideoFocus(video);
 
+        // Respect the visitor's "reduce motion" setting: show the still poster.
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        let userPaused = false;
-
-        function setState(paused) {
-            if (!toggle) {
-                return;
-            }
-            toggle.setAttribute('aria-pressed', String(paused));
-            toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-            toggle.classList.toggle('is-paused', paused);
-        }
-
-        function play() {
-            const attempt = video.play();
-            if (attempt && typeof attempt.catch === 'function') {
-                attempt.catch(() => setState(true));
-            }
-            setState(false);
-        }
-
-        function pause() {
-            video.pause();
-            setState(true);
-        }
-
         if (reduceMotion.matches) {
-            userPaused = true;
-            pause();
-        }
-
-        if (toggle) {
-            toggle.addEventListener('click', () => {
-                userPaused = !video.paused;
-                if (video.paused) {
-                    play();
-                } else {
-                    pause();
-                }
-            });
+            video.pause();
+            return;
         }
 
         // Save battery/CPU when the hero is scrolled out of view.
         if ('IntersectionObserver' in window) {
             new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (userPaused) {
-                        return;
-                    }
                     if (entry.isIntersecting) {
-                        play();
+                        const attempt = video.play();
+                        if (attempt && typeof attempt.catch === 'function') {
+                            attempt.catch(() => {});
+                        }
                     } else {
                         video.pause();
                     }
@@ -529,6 +494,98 @@
         });
     }
 
+    // Native quote form. Posts to the same Google Form the site used to embed,
+    // so responses keep arriving in the same place. Google doesn't allow reading
+    // the reply cross-origin, so a completed request is treated as delivered.
+    // Without JavaScript the form still posts directly to Google.
+    function initQuoteForm() {
+        const form = document.getElementById('quote-form');
+        const success = document.getElementById('quote-form-success');
+
+        if (!form || !success || typeof window.fetch !== 'function') {
+            return;
+        }
+
+        const status = form.querySelector('.form-status');
+        const button = form.querySelector('button[type="submit"]');
+        const trap = form.querySelector('input[name="website"]');
+        const buttonLabel = button ? button.textContent : '';
+
+        form.setAttribute('novalidate', '');
+
+        // Let the project box grow with its text so it never scrolls inside
+        // itself. Modern Chrome does this in CSS (field-sizing); others need help.
+        const textarea = form.querySelector('textarea');
+        const cssGrows = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+        if (textarea && !cssGrows) {
+            const grow = () => {
+                textarea.style.height = 'auto';
+                textarea.style.height = `${textarea.scrollHeight + 2}px`;
+            };
+            textarea.style.overflowY = 'hidden';
+            textarea.addEventListener('input', grow);
+            grow();
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            form.classList.add('was-validated');
+
+            if (!form.checkValidity()) {
+                const firstInvalid = form.querySelector(':invalid');
+                status.textContent = 'Please fill in the highlighted fields.';
+                status.classList.add('is-error');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                }
+                return;
+            }
+
+            // Bots tend to fill every field; people never see this one.
+            if (trap && trap.value) {
+                return;
+            }
+
+            const data = new URLSearchParams();
+            new FormData(form).forEach((value, key) => {
+                if (key !== 'website') {
+                    data.append(key, value);
+                }
+            });
+
+            status.textContent = '';
+            status.classList.remove('is-error');
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'Sending…';
+            }
+
+            fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+                .then(() => {
+                    form.hidden = true;
+                    success.hidden = false;
+                    success.focus();
+                })
+                .catch(() => {
+                    status.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a>.';
+                    status.classList.add('is-error');
+                })
+                .finally(() => {
+                    if (button) {
+                        button.disabled = false;
+                        button.textContent = buttonLabel;
+                    }
+                });
+        });
+
+        form.addEventListener('input', () => {
+            if (status.classList.contains('is-error') && form.checkValidity()) {
+                status.textContent = '';
+                status.classList.remove('is-error');
+            }
+        });
+    }
+
     function initializeSite() {
         initSkipLinks();
         initSmoothScrolling();
@@ -537,6 +594,7 @@
         initHeroVideo();
         initNavbarScroll();
         initScrollReveal();
+        initQuoteForm();
     }
 
     if (document.readyState === 'loading') {

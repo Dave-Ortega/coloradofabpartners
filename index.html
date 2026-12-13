@@ -140,10 +140,10 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=20261213">
+<link rel="stylesheet" href="style.css?v=20261213c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body class="has-hero">
@@ -184,14 +184,11 @@
     </video>
     <div class="hero-overlay"></div>
 </div>
-<button type="button" class="hero-video-toggle" aria-pressed="false" aria-label="Pause background video">
-    <span class="hero-video-toggle-icon" aria-hidden="true"></span>
-</button>
 <div class="container">
     <div class="hero-content">
-        <p class="eyebrow">Countertop Fabrication &middot; Broomfield, Colorado</p>
+        <p class="eyebrow"><span class="hide-sm">Countertop Fabrication &middot;&nbsp;</span>Broomfield, Colorado</p>
         <h1>Delivering Exceptional <span>Countertops</span> to homes and businesses across Colorado</h1>
-        <p>We work with homeowners, contractors, and designers throughout the Denver metro and Rocky Mountain regions, providing expert countertop fabrication and installation. From quartz and porcelain to natural stone surfaces, every project is completed with precision, reliability, and attention to detail.</p>
+        <p>We work with homeowners, contractors, and designers throughout the Denver metro and Rocky Mountain regions, providing expert countertop fabrication and installation.<span class="hide-sm"> From quartz and porcelain to natural stone surfaces, every project is completed with precision, reliability, and attention to detail.</span></p>
         <div class="hero-cta-group">
             <a href="#contact" class="hero-cta primary">Request a Quote</a>
             <a href="recent-projects/" class="hero-cta secondary">View Recent Projects</a>
@@ -211,7 +208,7 @@
 </section>
 
 <!-- Process Section -->
-<section class="section section-stone" id="process" aria-labelledby="process-heading">
+<section class="section section-ink-2 is-dark" id="process" aria-labelledby="process-heading">
 <div class="container">
     <div class="section-header">
         <div>
@@ -241,7 +238,7 @@
 </section>
 
 <!-- About Us Section -->
-<section class="section section-paper" id="about" aria-labelledby="about-heading">
+<section class="section section-stone" id="about" aria-labelledby="about-heading">
     <div class="container">
         <div class="about-grid">
             <div class="about-content">
@@ -302,7 +299,7 @@
 </section>
 
 <!-- Expertise Section -->
-<section class="section section-stone" id="expertise" aria-labelledby="expertise-heading">
+<section class="section section-ink-2 is-dark" id="expertise" aria-labelledby="expertise-heading">
     <div class="container">
         <div class="section-header">
             <div>
@@ -373,7 +370,7 @@
 </section>
 
 <!-- Contact Section -->
-<section class="section section-paper" id="contact" aria-labelledby="contact-heading">
+<section class="section section-stone" id="contact" aria-labelledby="contact-heading">
     <div class="container contact-container">
         <div class="contact-intro">
             <p class="eyebrow">Get in Touch</p>
@@ -391,16 +388,40 @@
             </dl>
         </div>
         <div class="contact-form-shell">
-            <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSf5I2VfJZzz0mpXrS9yKTdcJhA1Cj4Na9E9h8egwT32q_KoBQ/viewform?embedded=true"
-                frameborder="0"
-                marginheight="0"
-                marginwidth="0"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                title="Contact form for project inquiries"
-                aria-label="Contact form for project inquiries"
-            >Loading contact form…</iframe>
+            <form class="quote-form" id="quote-form" action="https://docs.google.com/forms/d/e/1FAIpQLSf5I2VfJZzz0mpXrS9yKTdcJhA1Cj4Na9E9h8egwT32q_KoBQ/formResponse" method="POST" aria-labelledby="contact-heading">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="qf-name">Name <span class="form-required" aria-hidden="true">*</span></label>
+                        <input id="qf-name" name="entry.992021870" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="qf-email">Email <span class="form-required" aria-hidden="true">*</span></label>
+                        <input id="qf-email" name="emailAddress" type="email" autocomplete="email" inputmode="email" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="qf-company">Company <span class="form-optional">(optional)</span></label>
+                    <input id="qf-company" name="entry.807075455" type="text" autocomplete="organization">
+                </div>
+                <div class="form-field">
+                    <label for="qf-project">Tell us about your project <span class="form-required" aria-hidden="true">*</span></label>
+                    <textarea id="qf-project" name="entry.1478099137" rows="6" required placeholder="Room, material you're considering, rough size, timeline…"></textarea>
+                </div>
+                <div class="form-field form-trap" aria-hidden="true">
+                    <label for="qf-website">Leave this field empty</label>
+                    <input id="qf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn on-light">Send Request</button>
+                    <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="form-success" id="quote-form-success" tabindex="-1" hidden>
+                <p class="eyebrow">Request Sent</p>
+                <h3>Thanks, we've got it.</h3>
+                <p>We'll review your project details and get back to you by email. If anything changes in the meantime, reach us at <a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a>.</p>
+            </div>
         </div>
     </div>
 </section>
