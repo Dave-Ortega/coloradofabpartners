@@ -1672,12 +1672,11 @@ p {
 
     /* Hero: fewer, roomier lines so the video shows and the buttons fit on screen */
     .hero {
-        justify-content: center;
-        padding-top: var(--nav-height);
+        padding-top: calc(var(--nav-height) + 40px);
     }
 
     .hero-content {
-        padding: 24px 0 40px;
+        padding-bottom: 48px;
     }
 
     .hero .eyebrow {
