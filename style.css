@@ -11,6 +11,7 @@
     --ink-3: #1f1f1f;
     --stone: #efeeeb;
     --stone-2: #e3e1dd;
+    --sand: #f3efe8;            /* warm off-white for the gallery */
     --paper: #f9f9f7;
 
     /* Text */
@@ -1199,6 +1200,50 @@ p {
     color: var(--on-dark-muted);
 }
 
+/* Gallery header: real project photo behind the title */
+.page-hero--photo {
+    padding-bottom: clamp(48px, 6vw, 80px);
+    background: var(--ink) url('media/hero-poster.jpg') 60% 55% / cover no-repeat;
+}
+
+.page-hero--photo::before {
+    background:
+        linear-gradient(90deg, rgba(11, 11, 11, 0.94) 0%, rgba(11, 11, 11, 0.8) 38%, rgba(11, 11, 11, 0.2) 75%, rgba(11, 11, 11, 0) 100%),
+        linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0) 30%, rgba(11, 11, 11, 0) 70%, rgba(11, 11, 11, 0.6) 100%);
+}
+
+.page-hero--photo .eyebrow::before {
+    width: 24px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--highlight);
+}
+
+.page-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    max-width: 580px;
+    list-style: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-dark);
+}
+
+.page-hero-stats strong {
+    color: var(--highlight);
+    font-weight: 600;
+}
+
+.section-sand {
+    background: var(--sand);
+}
+
 /* --------------------------------------------------------------------------
    Project gallery
    -------------------------------------------------------------------------- */
@@ -1210,21 +1255,30 @@ p {
 }
 
 .project-photo-item {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border: 0;
-    background: none;
-    color: var(--text);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 0 1px 2px rgba(26, 20, 10, 0.08), 0 14px 32px -16px rgba(26, 20, 10, 0.35);
+    color: var(--on-dark);
     text-align: left;
     cursor: pointer;
+    transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.project-photo-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(26, 20, 10, 0.1), 0 22px 44px -16px rgba(26, 20, 10, 0.45);
 }
 
 .project-photo-frame {
     position: relative;
     display: block;
     overflow: hidden;
-    border-radius: var(--radius);
     background: var(--stone-2);
 }
 
@@ -1240,52 +1294,54 @@ p {
     transform: scale(1.04);
 }
 
-.project-photo-frame::after {
-    content: 'View project';
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    padding: 8px 14px;
-    border-radius: var(--radius);
-    background: rgba(11, 11, 11, 0.78);
-    color: var(--on-dark);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-}
-
-.project-photo-item:hover .project-photo-frame::after,
-.project-photo-item:focus-visible .project-photo-frame::after {
-    opacity: 1;
-    transform: none;
-}
-
 .project-photo-item:focus-visible {
-    outline-offset: 6px;
+    outline-offset: 4px;
 }
 
+/* Caption sits on a dark fade over the bottom of the photo */
 .project-photo-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: flex-end;
     gap: 1rem;
-    padding-top: 16px;
+    padding: 64px 20px 18px;
+    background: linear-gradient(0deg, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.72) 45%, rgba(11, 11, 11, 0) 100%);
+    color: var(--on-dark);
     font-family: var(--display);
     font-size: 1.1rem;
     letter-spacing: -0.015em;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25;
+}
+
+/* Thin amber rule that grows along the bottom edge on hover */
+.project-photo-caption::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--highlight);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+}
+
+.project-photo-item:hover .project-photo-caption::before,
+.project-photo-item:focus-visible .project-photo-caption::before {
+    transform: scaleX(1);
 }
 
 .project-photo-caption::after {
     content: '→';
     font-family: var(--sans);
     font-size: 1rem;
-    color: var(--accent-deep);
+    color: var(--highlight);
     transition: transform 0.3s var(--ease);
 }
 

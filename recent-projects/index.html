@@ -137,7 +137,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="../style.css?v=20261213d">
+<link rel="stylesheet" href="../style.css?v=20261213e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -171,14 +171,19 @@
 </nav>
 
 <main id="main-content">
-<section class="page-hero">
+<section class="page-hero page-hero--photo">
     <div class="container">
         <p class="eyebrow">Recent Work</p>
         <h1>Project Gallery</h1>
-        <p>Kitchens, bars, and offices we've fabricated and installed for homeowners and businesses across Colorado and beyond. Select a project to see more photos.</p>
+        <p>Kitchens, baths, and commercial spaces we've brought to life in stone, from Denver to Nebraska. Tap a project to see the full gallery.</p>
+        <ul class="page-hero-stats" aria-label="Gallery overview">
+            <li>Residential &amp; Commercial</li>
+            <li>Fabrication &amp; Installation</li>
+            <li>Colorado &amp; Nebraska</li>
+        </ul>
     </div>
 </section>
-<section class="section section-stone projects-gallery-page" aria-label="Projects">
+<section class="section section-sand projects-gallery-page" aria-label="Projects">
     <div class="container">
         <div class="projects-photo-grid">
             <button class="project-photo-item" type="button" data-project="Private Residence - North Platte, NE" data-images="../projects/private-residence-00/private-residence-00-countertop-project-1.jpeg" aria-haspopup="dialog" aria-controls="project-modal" aria-label="Open Private Residence - North Platte, NE project gallery">
@@ -244,6 +249,18 @@
         </div>
     </div>
 </section>
+
+<section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+        <p class="eyebrow">Start Your Project</p>
+        <h2 id="cta-heading">Like what you see?</h2>
+        <p>Have something unique in mind? A conversation is the best place to start.</p>
+        <div class="hero-cta-group">
+            <a href="../#contact" class="hero-cta primary">Request a Quote</a>
+            <a href="../#location" class="hero-cta secondary">Schedule a Visit</a>
+        </div>
+    </div>
+</section>
 </main>
 
 <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-describedby="project-modal-counter">
@@ -299,6 +316,6 @@
 </div>
 </footer>
 
-<script src="../site.js?v=20261213d" defer></script>
+<script src="../site.js?v=20261213e" defer></script>
 </body>
 </html>
