@@ -2180,3 +2180,8 @@ p {
         background: rgba(8, 8, 8, 0.8);
     }
 }
+
+.form-noscript {
+    font-size: 0.95rem;
+    color: var(--text);
+}

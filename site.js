@@ -557,12 +557,30 @@
     // Native quote form. Posts to the same Google Form the site used to embed,
     // so responses keep arriving in the same place. Google doesn't allow reading
     // the reply cross-origin, so a completed request is treated as delivered.
-    // Without JavaScript the form still posts directly to Google.
+    //
+    // The Google address is kept out of the page's HTML and pieced together
+    // here only when someone submits, so bots that scrape pages for <form
+    // action="..."> never find it. This slows down basic spam bots; it does
+    // not stop ones that run the page's JavaScript. Without JavaScript the
+    // form is hidden and visitors are asked to email instead (see index.html).
+    const QUOTE_FORM_ID = ['1FAIpQLSf5I2VfJZzz0mpXrS9y', 'KTdcJhA1Cj4Na9E9h8egwT32q_KoBQ'];
+
+    function quoteFormEndpoint() {
+        return ['https://docs.google.com', 'forms', 'd', 'e', QUOTE_FORM_ID.join(''), 'formResponse'].join('/');
+    }
+
     function initQuoteForm() {
         const form = document.getElementById('quote-form');
         const success = document.getElementById('quote-form-success');
 
-        if (!form || !success || typeof window.fetch !== 'function') {
+        if (!form || !success) {
+            return;
+        }
+
+        // Very old browsers without fetch: let the form post straight to Google.
+        if (typeof window.fetch !== 'function') {
+            form.method = 'POST';
+            form.action = quoteFormEndpoint();
             return;
         }
 
@@ -661,7 +679,7 @@
                 button.textContent = 'Sending…';
             }
 
-            fetch(form.action, { method: 'POST', mode: 'no-cors', body: data })
+            fetch(quoteFormEndpoint(), { method: 'POST', mode: 'no-cors', body: data })
                 .then(() => {
                     form.hidden = true;
                     success.hidden = false;
