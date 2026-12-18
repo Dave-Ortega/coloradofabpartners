@@ -646,6 +646,75 @@
             grow();
         }
 
+        function showSendError() {
+            status.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a>.';
+            status.classList.add('is-error');
+        }
+
+        // Cloudflare Turnstile. Usually passes unseen; shows a checkbox only to
+        // visitors it isn't sure about. The Worker at data-endpoint verifies the
+        // token. Until both data values are set in index.html, the form posts
+        // straight to Google as before.
+        const endpoint = form.dataset.endpoint;
+        const sitekey = form.dataset.sitekey;
+        const useCaptcha = Boolean(endpoint && sitekey);
+        let captchaId = null;
+        let captchaToken = '';
+        let captchaFailed = false;
+        let sendWhenReady = false;
+
+        function captchaError() {
+            captchaToken = '';
+            captchaFailed = true;
+            if (sendWhenReady) {
+                sendWhenReady = false;
+                showSendError();
+            }
+            return true;
+        }
+
+        function resetCaptcha() {
+            captchaToken = '';
+            captchaFailed = false;
+            if (captchaId !== null) {
+                window.turnstile.reset(captchaId);
+            }
+        }
+
+        function loadCaptcha() {
+            captchaFailed = false;
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.async = true;
+            script.onerror = captchaError;
+            script.onload = () => {
+                const box = document.createElement('div');
+                form.insertBefore(box, form.querySelector('.form-actions'));
+                captchaId = window.turnstile.render(box, {
+                    sitekey,
+                    theme: 'light',
+                    size: 'flexible',
+                    appearance: 'interaction-only',
+                    'response-field': false,
+                    callback: (token) => {
+                        captchaToken = token;
+                        captchaFailed = false;
+                        if (sendWhenReady) {
+                            sendWhenReady = false;
+                            form.requestSubmit();
+                        }
+                    },
+                    'expired-callback': () => { captchaToken = ''; },
+                    'error-callback': captchaError
+                });
+            };
+            document.head.appendChild(script);
+        }
+
+        if (useCaptcha) {
+            loadCaptcha();
+        }
+
         form.addEventListener('submit', (event) => {
             event.preventDefault();
             form.classList.add('was-validated');
@@ -665,12 +734,31 @@
                 return;
             }
 
+            // No captcha result yet: send automatically as soon as there is one.
+            if (useCaptcha && !captchaToken) {
+                if (captchaFailed) {
+                    if (captchaId === null) {
+                        loadCaptcha();
+                    } else {
+                        resetCaptcha();
+                    }
+                }
+                sendWhenReady = true;
+                status.classList.remove('is-error');
+                status.textContent = 'Running a quick security check. If a checkbox appears, please tick it and your request will send.';
+                return;
+            }
+
             const data = new URLSearchParams();
             new FormData(form).forEach((value, key) => {
                 if (key !== 'website') {
                     data.append(key, value);
                 }
             });
+
+            if (useCaptcha) {
+                data.append('cf-turnstile-response', captchaToken);
+            }
 
             status.textContent = '';
             status.classList.remove('is-error');
@@ -679,15 +767,26 @@
                 button.textContent = 'Sending…';
             }
 
-            fetch(quoteFormEndpoint(), { method: 'POST', mode: 'no-cors', body: data })
+            const request = useCaptcha
+                ? fetch(endpoint, { method: 'POST', body: data }).then((response) => {
+                    if (!response.ok) {
+                        throw new Error(`Quote form: ${response.status}`);
+                    }
+                })
+                : fetch(quoteFormEndpoint(), { method: 'POST', mode: 'no-cors', body: data });
+
+            request
                 .then(() => {
                     form.hidden = true;
                     success.hidden = false;
                     success.focus();
                 })
                 .catch(() => {
-                    status.innerHTML = 'Something went wrong sending your request. Please try again, or email us at <a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a>.';
-                    status.classList.add('is-error');
+                    showSendError();
+                    // Each captcha result works only once.
+                    if (useCaptcha) {
+                        resetCaptcha();
+                    }
                 })
                 .finally(() => {
                     if (button) {

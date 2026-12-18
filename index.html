@@ -140,7 +140,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=20261218a">
+<link rel="stylesheet" href="style.css?v=20261218c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -399,7 +399,10 @@
             <noscript>
                 <p class="form-noscript">Our request form needs JavaScript. Please email your project details to <a href="mailto:sales@coloradofabpartners.com">sales@coloradofabpartners.com</a> instead.</p>
             </noscript>
-            <form class="quote-form" id="quote-form" aria-labelledby="contact-heading">
+            <!-- Captcha: turns on once both data values are filled in. data-endpoint is the
+                 Cloudflare Worker address (cloudflare/quote-form-worker.js); data-sitekey is
+                 the public Turnstile site key. Never put the secret key here. -->
+            <form class="quote-form" id="quote-form" data-endpoint="https://quote-form.davenortega1.workers.dev" data-sitekey="0x4AAAAAAG2eeRpvsCAbXJUN" aria-labelledby="contact-heading">
                 <div class="form-row">
                     <div class="form-field">
                         <label for="qf-name">Name <span class="form-required" aria-hidden="true">*</span></label>
@@ -510,6 +513,6 @@
 </div>
 </footer>
 
-<script src="site.js?v=20261218a" defer></script>
+<script src="site.js?v=20261218c" defer></script>
 </body>
 </html>
